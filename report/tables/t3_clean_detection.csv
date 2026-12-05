@@ -1,0 +1,4 @@
+Model,Box scoring,mAP,mAP50,AP_small,AP_medium,AP_large
+Florence-2,constant score 1.0,39.9,56.4,22.4,44.3,58.5
+DETR-ResNet-50,"matched (≥ 0.925, score 1.0)",30.5,45.9,13.2,34.2,47.7
+DETR-ResNet-50,official (own scores),42.1,62.3,21.4,46.0,61.1

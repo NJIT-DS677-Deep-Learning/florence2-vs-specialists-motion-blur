@@ -1,0 +1,10 @@
+Factor,Setting
+Perturbation,"Motion blur (robustness probe), applied to the test images only"
+Blur types,"linear (straight camera move, random direction); shake (smooth random path)"
+Blur levels,"0, 5, 10, 20 px of camera movement (0 = clean); changed from 15/30/45 after the 50-image pilot"
+Seeds,"3 (0, 1, 2); each sets the blur direction or path, fixed per (seed, image)"
+Captioning,"Florence-2 vs BLIP-base · COCO Karpathy test (5,000 images) · CIDEr · 3 beams, up to 128 new tokens, float16"
+Detection,"Florence-2 vs DETR-R50 · COCO val2017 (5,000 images) · mAP · boxes scored at 1.0 (DETR: matched protocol, threshold 0.925)"
+Runs,38 per side (2 tasks × [1 clean + 2 blur types × 3 levels × 3 seeds]) = 76 runs; the blur sweeps ran on Wulver as SLURM array jobs
+Measure,"Relative drop = (clean − blurred) ÷ clean, mean ± SD over seeds"
+Decision rule,"Per task, the claim holds if Florence-2's drop at 20 px is smaller than the baseline's for both blur types, by more than the seed spread"

@@ -1,0 +1,7 @@
+Blur,Level (px),Florence-2,DETR matched,DETR official
+linear,5,31.7,20.9,17.6
+linear,10,47.7,53.2,46.9
+linear,20,71.8,85.0,80.8
+shake,5,33.2,12.6,10.6
+shake,10,44.2,34.9,29.6
+shake,20,62.3,65.9,60.2

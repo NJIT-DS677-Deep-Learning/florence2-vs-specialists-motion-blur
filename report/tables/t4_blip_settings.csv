@@ -1,0 +1,5 @@
+Setting,Prompt,Max new tokens,Precision,CIDEr,BLEU-4,Avg words,Captions > 20 words
+BLIP paper settings,"""a picture of""",20,float16,97.5,27.4,6.2,0
+"Paper prompt, shared length limit","""a picture of""",128,float16,97.5,27.4,6.3,2
+No prompt (chosen),none,128,float16,110.3,33.0,8.1,0
+"No prompt, full precision",none,128,float32,110.4,33.1,8.1,0

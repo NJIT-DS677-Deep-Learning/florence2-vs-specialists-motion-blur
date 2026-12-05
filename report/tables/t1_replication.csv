@@ -1,0 +1,10 @@
+Model,Metric,Dataset,Published,Ours,Gap,Published source
+Florence-2-base-ft,CIDEr,COCO Karpathy test,140.0,140.0,+0.0,Florence-2 model card
+Florence-2-base-ft,mAP,COCO val2017,41.4,39.9,-1.5,Florence-2 model card
+"BLIP-base (CapFilt-L, ViT-B)",CIDEr,COCO Karpathy test,133.3,106.1,-27.2,"BLIP paper, Table 7"
+"BLIP-base (CapFilt-L, ViT-B)",BLEU-4,COCO Karpathy test,39.7,33.7,-6.0,"BLIP paper, Table 7"
+DETR-ResNet-50,mAP,COCO val2017,42.0,42.1,+0.1,"DETR paper, Table 1"
+DETR-ResNet-50,mAP50,COCO val2017,62.4,62.3,-0.1,"DETR paper, Table 1"
+DETR-ResNet-50,AP_small,COCO val2017,20.5,21.4,+0.9,"DETR paper, Table 1"
+DETR-ResNet-50,AP_medium,COCO val2017,45.8,46.0,+0.2,"DETR paper, Table 1"
+DETR-ResNet-50,AP_large,COCO val2017,61.1,61.1,+0.0,"DETR paper, Table 1"

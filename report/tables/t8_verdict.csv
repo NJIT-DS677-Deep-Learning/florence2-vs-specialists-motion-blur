@@ -1,0 +1,5 @@
+Task,Blur,Level (px),Baseline,Florence-2 drop %,Baseline drop %,Gap (points),Seed spread,Holds,Task verdict
+captioning,linear,20,BLIP,37.4,23.8,-13.6,0.51,no,not supported
+captioning,shake,20,BLIP,21.4,9.7,-11.8,0.21,no,not supported
+detection,linear,20,DETR,71.8,85.0,13.1,0.57,yes,supported
+detection,shake,20,DETR,62.3,65.9,3.6,0.65,yes,supported
