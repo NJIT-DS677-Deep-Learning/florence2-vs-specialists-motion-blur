@@ -22,3 +22,6 @@ data/
 *.log
 *.out
 *.err
+
+# Wulver job logs are part of the deliverable: keep everything under experiments/wulver/logs/
+!experiments/wulver/logs/**

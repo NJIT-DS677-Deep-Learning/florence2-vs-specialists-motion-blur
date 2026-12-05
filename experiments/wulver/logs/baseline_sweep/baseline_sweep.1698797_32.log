@@ -1,0 +1,128 @@
+Run 32: detr_detection shake 10px seed=0 on 5000 images
+loading annotations into memory...
+Done (t=1.40s)
+creating index...
+index created!
+Loading facebook/detr-resnet-50 on cuda
+Some weights of the model checkpoint at facebook/detr-resnet-50 were not used when initializing DetrForObjectDetection: ['model.backbone.conv_encoder.model.layer1.0.downsample.1.num_batches_tracked', 'model.backbone.conv_encoder.model.layer2.0.downsample.1.num_batches_tracked', 'model.backbone.conv_encoder.model.layer3.0.downsample.1.num_batches_tracked', 'model.backbone.conv_encoder.model.layer4.0.downsample.1.num_batches_tracked']
+- This IS expected if you are initializing DetrForObjectDetection from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing DetrForObjectDetection from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Processed 100/5000 images
+Processed 200/5000 images
+Processed 300/5000 images
+Processed 400/5000 images
+Processed 500/5000 images
+Processed 600/5000 images
+Processed 700/5000 images
+Processed 800/5000 images
+Processed 900/5000 images
+Processed 1000/5000 images
+Processed 1100/5000 images
+Processed 1200/5000 images
+Processed 1300/5000 images
+Processed 1400/5000 images
+Processed 1500/5000 images
+Processed 1600/5000 images
+Processed 1700/5000 images
+Processed 1800/5000 images
+Processed 1900/5000 images
+Processed 2000/5000 images
+Processed 2100/5000 images
+Processed 2200/5000 images
+Processed 2300/5000 images
+Processed 2400/5000 images
+Processed 2500/5000 images
+Processed 2600/5000 images
+Processed 2700/5000 images
+Processed 2800/5000 images
+Processed 2900/5000 images
+Processed 3000/5000 images
+Processed 3100/5000 images
+Processed 3200/5000 images
+Processed 3300/5000 images
+Processed 3400/5000 images
+Processed 3500/5000 images
+Processed 3600/5000 images
+Processed 3700/5000 images
+Processed 3800/5000 images
+Processed 3900/5000 images
+Processed 4000/5000 images
+Processed 4100/5000 images
+Processed 4200/5000 images
+Processed 4300/5000 images
+Processed 4400/5000 images
+Processed 4500/5000 images
+Processed 4600/5000 images
+Processed 4700/5000 images
+Processed 4800/5000 images
+Processed 4900/5000 images
+Processed 5000/5000 images
+Loading and preparing results...
+DONE (t=1.19s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=32.23s).
+Accumulating evaluation results...
+DONE (t=5.53s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.297
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.456
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.310
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.092
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.306
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.501
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.265
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.412
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.450
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.153
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.486
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.722
+Loading and preparing results...
+DONE (t=0.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=7.00s).
+Accumulating evaluation results...
+DONE (t=1.35s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.201
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.310
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.210
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.051
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.202
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.367
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.205
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.271
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.272
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.064
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.271
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.492
+{
+  "model": "facebook/detr-resnet-50",
+  "split": "COCO val2017",
+  "blur_type": "shake",
+  "blur_px": 10,
+  "seed": 0,
+  "n_images": 5000,
+  "matched_threshold": 0.925,
+  "inference_seconds": 1153.57,
+  "official": {
+    "n_detections": 500000,
+    "mAP": 29.71809239424607,
+    "mAP50": 45.62081260473118,
+    "AP_small": 9.231363221014464,
+    "AP_medium": 30.556686303570764,
+    "AP_large": 50.07568976713499
+  },
+  "matched": {
+    "n_detections": 17283,
+    "mAP": 20.074306565330442,
+    "mAP50": 31.027804534393855,
+    "AP_small": 5.135672796675438,
+    "AP_medium": 20.169785808345388,
+    "AP_large": 36.65290831849726
+  }
+}
+Finished: /course/2026/fall/ds/677/ikoutis/vs653/baseline_runs/detr_detection_shake_10px_seed0

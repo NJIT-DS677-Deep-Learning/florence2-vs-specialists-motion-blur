@@ -1,0 +1,24 @@
+Run 0: blip_captioning none 0px seed=0 on 20 images
+Loading Salesforce/blip-image-captioning-base on cuda
+Captioned 16/20 images
+Captioned 20/20 images
+Picked up JAVA_TOOL_OPTIONS: -Xlog:disable
+PTBTokenizer tokenized 187 tokens at 1988.83 tokens per second.
+Picked up JAVA_TOOL_OPTIONS: -Xlog:disable
+PTBTokenizer tokenized 1256 tokens at 24973.70 tokens per second.
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "split": "COCO Karpathy test",
+  "blur_type": "linear",
+  "blur_px": 0,
+  "seed": 0,
+  "prompt": "",
+  "num_beams": 3,
+  "max_new_tokens": 128,
+  "dtype": "float16",
+  "n_images": 20,
+  "inference_seconds": 35.77,
+  "CIDEr": 113.51474741697322,
+  "BLEU-4": 32.43975470237558
+}
+Finished: /course/2026/fall/ds/677/ikoutis/vs653/baseline_runs_test/blip_captioning_none_0px_seed0

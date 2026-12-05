@@ -1,0 +1,6 @@
+2026-11-30 16:53:22 URL:http://images.cocodataset.org/zips/val2014.zip [6645013297/6645013297] -> "val2014.zip" [1]
+2026-11-30 16:56:30 URL:http://images.cocodataset.org/zips/val2017.zip [815585330/815585330] -> "val2017.zip" [1]
+2026-11-30 16:56:47 URL:http://images.cocodataset.org/annotations/annotations_trainval2017.zip [252907541/252907541] -> "annotations_trainval2017.zip" [1]
+2026-11-30 16:56:57 URL:https://cs.stanford.edu/people/karpathy/deepimagesent/caption_datasets.zip [36745453/36745453] -> "caption_datasets.zip" [1]
+All data present in /course/2026/fall/ds/677/ikoutis/vs653/coco_data
+11G	/course/2026/fall/ds/677/ikoutis/vs653/coco_data
