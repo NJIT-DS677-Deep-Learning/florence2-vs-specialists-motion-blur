@@ -17,6 +17,8 @@
 | Demo Notebook | [`demo/demo.ipynb`](demo/demo.ipynb) |
 | Report Tables | [`report/tables/tables.md`](report/tables/tables.md) |
 | Wulver Job Scripts and Logs | [`experiments/wulver/`](experiments/wulver/) |
+| Florence-2 failure-case analysis | [`experiments/colab/08_failure_cases.ipynb`](experiments/colab/08_failure_cases.ipynb) |
+| Florence-2 label mapping and replication gap | [`report/category_mapping_notes.md`](report/category_mapping_notes.md) |
 
 ## Contents
 1. [Motivation](#motivation)
@@ -102,7 +104,7 @@ This project follows the project skeleton outlined in the Project Guide: one fal
 | Model | Metric | Published | Ours | Gap | Status |
 |---|---|---|---|---|---|
 | Florence-2-base-ft | CIDEr, Karpathy test | 140.0 | 140.0 | +0.0 | Reproduced |
-| Florence-2-base-ft | mAP, val2017 | 41.4 | 39.9 | −1.5 | Explained: No confidence scores (every box at 1.0) and 9 Florence-2 labels mapped to COCO names |
+| Florence-2-base-ft | mAP, val2017 | 41.4 | 39.9 | −1.5 | Partly Explained: No confidence scores (every box scored at 1.0). Expanding the label aliases from 3 to 9 raised mAP by only 0.02 ([notes](report/category_mapping_notes.md)) |
 | DETR-ResNet-50 | mAP, val2017 | 42.0 | 42.1 | +0.1 | Reproduced (mAP50 and AP by size within 1 point) |
 | BLIP-base (CapFilt-L) | CIDEr, Karpathy test | 133.3 | 106.1 | −27.2 | Explained: the Hugging Face release behaves differently from the authors' code. The same scorer reproduces Florence-2's published CIDEr exactly, thus the gap is not in our pipeline. |
 
@@ -113,7 +115,9 @@ Before any model was scored, the scorers were checked on inputs with known answe
 - The Florence-2 model loses about a third of its mAP at only 5 pixels (31.7% linear and 33.2% shake vs. DETR's 20.9% and 12.6%), then declines slowly. Additionally, the DETR baseline model holds up under mild blur and collapses under strong blur.
 - **Small objects go first, for both models.** At 20 pixels of motion blur both lose 90–97% of the small object AP. One interesting finding was that Florence-2's advantage under strong blur comes from medium and large objects (large objects at 20 px linear: 58.1% lost vs. DETR's 77.6%). See [`size_drops.png`](experiments/plots/size_drops.png).
 - **The shake detection result depends on the protocol.** With DETR's own confidence scores, DETR loses 60.2% at 20 px shake, which is 2.1 points less than Florence-2's degradation. On the other hand, the linear result holds under both scoring protocols.
-- **Florence-2 describes the blur instead of the scene.** On 56.1% of Florence-2's captions at 20 px linear blur it mentions "blur" in the caption, compared to 0.06% of captions mentioning blur on clean images and 15.9% for BLIP at the same level of blur. Additionally, when blur is applied to its input images, Florence-2 switches to labels outside COCO's 80 classes (for example *house* and *land vehicle*), which the COCO scoring discards.
+- **Florence-2 describes the blur instead of the scene.** At 20 pixels of linear blur, 56.1% of Florence-2's captions mention blur ("a blurry image of"), compared with 0.06% on clean images and 15.9% of BLIP's captions at the same level of blur.
+- **Florence-2 switches to labels outside COCO's 80 classes under blur.** The share of its boxes with non-COCO labels jumps from 2.0% on clean images to 45.3% (linear) and 52.0% (shake) at just 5 pixels of blur, with labels such as *land vehicle*, *human face*, and *footwear*. COCO scoring discards these boxes, which is consistent with Florence-2's larger detection drop at 5 px.
+- **Florence-2 keeps the main subject but drops the details that matter.** Under 20 pixels of linear blur, captions keep the most visible object but lose people and actions: on image 483108, *"A man riding a bike down a street next to a train"* becomes *"A blurry image of a train passing by a building"*. In detection, image 171190 goes from 34 boxes (people, wine glasses, bottles) to 2. For a visual assistant, a plausible caption that leaves out a person is a serious failure. See [`08_failure_cases`](experiments/colab/08_failure_cases.ipynb).
 - **BLIP's CIDEr rises under mild blur** (106.1 → 114.7 at 5 px shake). We believe this increase in performance occurs because BLIP's outputted captions get longer and more detailed (8.3 → 9.3 words), and not because garbled captions disappear (they increase, 19 → 38).
 
 ## Limitations
@@ -185,8 +189,9 @@ One array task = one (model, blur type, level, seed) configuration. Each job's l
 | [`05_blur_pilot`](experiments/colab/05_blur_pilot.ipynb) | 50-image pilot that fixed the blur levels |
 | [`06_analysis`](experiments/colab/06_analysis.ipynb) | Relative drops, seed spread, verdict, degradation curves, object sizes, BLIP caption analysis |
 | [`07_report_figures_tables`](experiments/colab/07_report_figures_tables.ipynb) | All report tables (`report/tables/`) and the blur example figure |
+| [`08_failure_cases`](experiments/colab/08_failure_cases.ipynb) | Florence-2 failure diagnostics: blur language in captions, matched objects lost by size, non-COCO labels, selected failure examples |
 
-Notebooks 06 and 07 read only the committed results in `experiments/results/`, so they reproduce every number and figure in the report without a GPU or the dataset.
+Notebooks 06 and 07 read only the committed results in `experiments/results/`, so they reproduce every number and figure in Sections 2–5 of the report without a GPU or the dataset. Notebook 08 also runs without a GPU, but it plots summary numbers recorded from Florence-2's raw Wulver predictions. Section 8 of that notebook explains how to regenerate them from those files.
 
 ## Repository Layout
 
@@ -195,6 +200,7 @@ README.md                     # claim statement, links, how to run
 requirements.txt              # pinned dependencies
 report/                       # report drafts and final PDF source
 ├── tables/                   # 10 report tables (CSV + tables.md), generated by src/report.py
+└── category_mapping_notes.md # Florence-2 label aliases and the detection replication gap
 src/                          # code
 ├── config.py                 # data path, blur levels, seeds, shared settings
 ├── data.py                   # Karpathy test and val2017 loaders
@@ -207,7 +213,7 @@ src/                          # code
 ├── analysis.py               # relative drops, verdict, plots
 └── report.py                 # report tables and the blur example figure
 experiments/                  # scripts, configs, results
-├── colab/                    # notebooks 01-07 (setup -> analysis -> report tables)
+├── colab/                    # notebooks 01-08 (setup -> analysis -> report tables -> failure cases)
 ├── results/                  # results.csv (clean), florence_full_sweep.csv, baseline_full_sweep.csv,
 │                             # pilot_50_seed0.csv, BLIP caption samples in predictions/
 ├── plots/                    # degradation_curves, absolute_scores, size_drops, blur_examples
@@ -225,7 +231,7 @@ tests/                        # quick Florence-2 checks on a local test image
 | Data and evaluation | COCO loaders, CIDEr and mAP scorers and their validation | Florence-2 inference wrapper, label mapping to COCO |
 | Models | BLIP and DETR baselines, fairness tests, replication | Florence-2 clean replication |
 | Perturbation | Blur module, BLIP/DETR Wulver sweep (38 runs) | Florence-2 Wulver sweep, AP by object size |
-| Analysis | Relative drops, verdict, degradation and size figures, report tables, demo notebook | Failure-case analysis |
+| Analysis | Relative drops, verdict, degradation and size figures, report tables, demo notebook | Failure-case analysis (notebook 08): blur language, lost matches by object size, non-COCO labels, label mapping notes |
 | Shared | Claim, blur pilot, report, video | |
 
 
