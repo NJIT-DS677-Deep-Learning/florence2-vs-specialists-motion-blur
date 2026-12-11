@@ -12,8 +12,9 @@
 
 | Deliverable | Where |
 |---|---|
-| Final Report (PDF) | `report/` (link added at submission) |
-| Video Presentation | *link added once uploaded* |
+| Final Report (PDF) | [`report/DS677_Florence2_Milestone3_Report.pdf`](report/DS677_Florence2_Milestone3_Report.pdf) |
+| Video Presentation | [Presentation](https://drive.google.com/file/d/1y3ZHt8ehKWgPSjkRPc1Z7TWQi8KiF5Dp/view?usp=drive_link) |
+| Presentation Slides (PPTX) | [`report/DS677_Florence2_Milestone3_Presentation.pptx`](report/DS677_Florence2_Milestone3_Presentation.pptx) |
 | Demo Notebook | [`demo/demo.ipynb`](demo/demo.ipynb) |
 | Report Tables | [`report/tables/tables.md`](report/tables/tables.md) |
 | Wulver Job Scripts and Logs | [`experiments/wulver/`](experiments/wulver/) |
